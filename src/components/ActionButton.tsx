@@ -7,13 +7,14 @@ import { AppTextStyle, Typography } from './Typography';
 type Props = {
   icon: keyof typeof ICONS;
   label: string;
+  width?: number;
 };
 
-export const ActionButton = ({ icon, label }: Props) => {
+export const ActionButton = ({ icon, label, width }: Props) => {
   const IconComponent = ICONS[icon];
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, width ? { width } : {}]}>
       <View style={styles.icon}>
         <IconComponent />
       </View>
@@ -28,8 +29,10 @@ const styles = StyleSheet.create({
   container: {
     padding: 12,
     backgroundColor: COLORS.White,
-    borderRadius: 12,
+    borderRadius: 15,
+    justifyContent: 'center',
     alignItems: 'center',
+    gap: 11,
     boxShadow: [
       {
         offsetX: 0,
@@ -51,6 +54,5 @@ const styles = StyleSheet.create({
     padding: 12,
     backgroundColor: COLORS.Gray100,
     borderRadius: 12,
-    marginBottom: 12,
   },
 });

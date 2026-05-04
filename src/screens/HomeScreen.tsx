@@ -1,5 +1,6 @@
 import {
   FlatList,
+  Pressable,
   ScrollView,
   StyleSheet,
   useWindowDimensions,
@@ -25,8 +26,10 @@ import { RecentTransactions } from '../components/RecentTransactions';
 import { SpendingCategory } from '../components/SpendingCategory';
 import { CONSTANTS } from '../constants';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 
 const HomeScreen = () => {
+  const navigation = useNavigation<any>();
   const { width: screenWidth } = useWindowDimensions();
   const CARD_WIDTH = screenWidth - 60;
   const NUM_COLUMNS = 4;
@@ -35,13 +38,13 @@ const HomeScreen = () => {
     NUM_COLUMNS;
 
   const items = [
-    { label: 'Transfer', icon: 'Transfer' },
-    { label: 'Airtime', icon: 'Airtime' },
-    { label: 'Data', icon: 'Data' },
-    { label: 'Bills', icon: 'Bills' },
-    { label: 'Loans', icon: 'Loans' },
-    { label: 'Cards', icon: 'Cards' },
-    { label: 'Qr_Pay', icon: 'Qr_Pay' },
+    { label: 'Transfer', icon: 'Transfer', path: 'Transfer' },
+    { label: 'Airtime', icon: 'Airtime', path: 'Airtime' },
+    { label: 'Data', icon: 'Data', path: 'Data' },
+    { label: 'Bills', icon: 'Bills', path: 'Bills' },
+    { label: 'Loans', icon: 'Loans', path: 'Loans' },
+    { label: 'Cards', icon: 'Cards', path: 'Cards' },
+    { label: 'Qr_Pay', icon: 'Qr_Pay', path: 'QrPay' },
   ] as const;
 
   return (
@@ -60,13 +63,15 @@ const HomeScreen = () => {
             scrollEnabled={false}
             keyExtractor={item => item.label}
             renderItem={({ item }) => (
-              <View>
-                <ActionButton
-                  icon={item.icon}
-                  label={item.label}
-                  width={itemWidth}
-                />
-              </View>
+              <Pressable onPress={() => navigation.navigate(item.path)}>
+                <View>
+                  <ActionButton
+                    icon={item.icon}
+                    label={item.label}
+                    width={itemWidth}
+                  />
+                </View>
+              </Pressable>
             )}
             numColumns={NUM_COLUMNS}
             columnWrapperStyle={styles.columnWrapper}
